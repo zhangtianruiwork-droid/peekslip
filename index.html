@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A hands-on lesson about AnomaPay and payment privacy on BNB Smart Chain. Follow a fictional gift, take a quiz and try redacting a screenshot.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>PeekSlip | Who can see your gift?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='15' fill='%23cabcff'/%3E%3Cellipse cx='30' cy='30' rx='25' ry='15' fill='%23181720'/%3E%3Ccircle cx='30' cy='30' r='9' fill='%23edff79'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f8f7ef;--ink:#1c1b22;--lav:#c4b5ff;--lime:#e5fa77;--muted:#615f67;--line:#d5d3cc;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:none;padding:0}
+a{text-underline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid #5d36e1;outline-offset:4px}
+svg{flex:none;display:block}h1,h2,h3,p{margin:0}
+.wrap{max-width:1220px;width:91%;margin:auto}
+nav,footer,.row,.brand,.navlinks,.item,.line,.primary,.label,.seal,.choice,.status{display:flex;align-items:center}
+nav,footer,.row,.line,.item{justify-content:space-between}
+nav{height:83px;border-bottom:1px solid var(--line)}
+.brand{font-size:28px;font-weight:800;letter-spacing:-1.5px;gap:9px}
+.navlinks{gap:28px;font-size:15px;font-weight:600}
+.navlinks button:hover,.more:hover{text-decoration:underline;text-underline-offset:5px}
+#lang{border:1.4px solid;border-radius:23px;padding:7px 14px;font-size:14px}
+main{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%;padding:4vh 0}
+.label,.mini,.status,.seal{font:600 12px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.label{gap:9px}
+.label:before{content:"";background:var(--lime);border:1.5px solid;border-radius:50%;width:10px;height:10px}
+h1{font:normal clamp(60px,6.45vw,91px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.067em;margin:20px 0}
+h1 em{letter-spacing:-.07em;position:relative;display:inline-block;z-index:0}
+h1 em:after{content:"";position:absolute;left:2%;bottom:5%;width:101%;height:22%;background:var(--lav);z-index:-1;transform:rotate(-2deg);border-radius:52% 15% 30% 10%}
+:lang(zh) h1{font:700 clamp(50px,5vw,76px)/1.15 "Microsoft YaHei",sans-serif;letter-spacing:-.05em}
+:lang(zh) h1 em{font-style:normal;letter-spacing:-.04em}
+.intro{font-size:clamp(16px,1.33vw,19px);color:#504d55;max-width:490px;line-height:1.5}
+.group{margin-top:24px}
+.mini{display:block;margin-bottom:9px;font-size:12px;letter-spacing:.8px}
+.switch{display:grid;grid-template-columns:1fr 1.15fr;gap:4px;border:1px solid var(--ink);padding:4px;border-radius:13px}
+.choice{min-height:45px;gap:9px;justify-content:center;border-radius:9px;font-weight:600;font-size:15px;transition:background .16s}
+.choice:hover{background:#e9e7df}
+.choice[aria-pressed=true]{background:var(--ink);color:white}
+.viewers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.viewers .choice{flex-direction:column;gap:5px;height:76px;border:1px solid #bbb8b1;font-size:14px}
+.viewers .choice[aria-pressed=true]{background:var(--lav);color:var(--ink);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.viewers .choice:disabled{color:#7e7b79;border-style:dashed;background:transparent;cursor:default}
+#hint{color:var(--muted);font-size:13px;margin-top:10px;min-height:21px}
+.actions{display:flex;align-items:center;gap:23px;margin-top:22px}
+.primary{background:var(--ink);color:white;padding:14px 21px;gap:15px;border-radius:40px;font-weight:bold;font-size:15px;justify-content:center;transition:transform .15s}
+.primary:hover{transform:translateY(-2px);background:#383441}
+.more{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.board{position:relative;background:var(--lav);border:1.5px solid var(--ink);border-radius:26px;min-height:605px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;isolation:isolate;overflow:hidden;justify-content:space-between}
+.board:before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(#2d1e6a42 .8px,transparent .9px);background-size:13px 13px}
+.board .row{width:100%}
+.status{font-size:11px;gap:8px}
+.reset{display:flex;font:600 13px Arial,sans-serif;align-items:center;gap:5px;padding:6px}
+.reset:hover{text-decoration:underline}
+.slipBox{position:relative;width:78%;max-width:385px;filter:drop-shadow(5px 8px 0 #43317d35);margin:25px auto 23px;transform:rotate(-2.3deg)}
+.slip{position:relative;padding:27px 26px 25px;background:#fffef6;mask:linear-gradient(black 0 0) center/calc(100% + 1px) calc(100% - 16px) no-repeat,conic-gradient(from 135deg at 50% 0,black 90deg,transparent 0) top/16px 9px repeat-x,conic-gradient(from -45deg at 50% 100%,black 90deg,transparent 0) bottom/16px 9px repeat-x}
+.slip h2{font:bold 24px/1.2 Georgia,serif;letter-spacing:-1px;display:flex;align-items:center;gap:9px}
+.slip .mini{font-size:11px;margin:10px 0 14px}
+.item{font:15px/1.2 var(--mono);height:45px;gap:12px}
+.item span:first-child{color:#5b5861}
+.item b,.hidden{font:600 17px/1.2 var(--mono)}
+.hidden{display:inline-block;width:115px;height:18px;background:repeating-linear-gradient(115deg,#24232b,#24232b 4px,#3c3944 4px,#3c3944 6px);border-radius:2px;transform:skew(-5deg)}
+.hr{border-top:1px dashed #85827a}
+.slip .line{margin:13px 0 0;gap:10px}
+.bars{height:26px;width:35%;background:repeating-linear-gradient(90deg,#232228 0 2px,transparent 2px 4px,#232228 4px 5px,transparent 5px 7px,#232228 7px 11px,transparent 11px 13px,#232228 13px 14px,transparent 14px 17px)}
+.seal{font-size:13px;line-height:1.1;border:1.5px solid;padding:6px 10px;border-radius:5px;background:var(--lime);letter-spacing:.4px}
+.eye{position:absolute;width:105px;top:-24px;right:-35px;transform:rotate(14deg);transition:transform .25s;pointer-events:none}
+.board[data-view="2"] .eye{transform:rotate(-10deg)}
+#explanation{border:1px solid;border-radius:15px;background:var(--paper);padding:17px 19px;width:100%;min-height:126px}
+#explanation h3{font-size:18px;letter-spacing:-.3px;margin-bottom:4px}
+#explanation p{font-size:15px;line-height:1.42;color:#48464c}
+.maskBtn{font:600 15px var(--mono);padding:5px 7px;border:1px solid #69676f;border-radius:6px;display:flex;align-items:center;gap:7px}
+.maskBtn:hover{background:#ede9fe}
+.maskBtn .hidden{width:90px;height:16px}
+footer{border-top:1px solid var(--line);font-size:13px;color:#5e5b63;padding:20px 0;gap:16px}
+footer .links{display:flex;gap:23px}
+dialog{background:var(--paper);color:var(--ink);padding:32px 36px 35px;width:min(560px,94vw);max-height:90dvh;overflow:auto;border:1.5px solid;border-radius:23px;box-shadow:7px 8px 0 #16141e}
+dialog::backdrop{background:#17132285;backdrop-filter:blur(3px)}
+dialog h2{font:normal 36px/1.14 Georgia,serif;letter-spacing:-1.3px;margin:13px 0 18px}
+dialog h3{font-size:19px;margin:20px 0 4px}
+dialog p{font-size:16px;color:#4a4851;margin:6px 0 15px}
+.close{border:1px solid #969397;padding:6px;border-radius:50%}
+.answer{font-size:16px;text-align:left;width:100%;padding:15px 14px;margin-bottom:10px;border:1px solid #a4a0a5;border-radius:9px;display:flex;gap:14px}
+.answer:not(:disabled):hover{background:#efeafb}
+.answer b{font-family:var(--mono)}
+.answer.right{background:var(--lime);border-color:var(--ink)}
+.answer.wrong{background:#ffdad4}
+.route{border-left:2px dotted #aaa4bc;margin:20px 0 20px 6px;padding-left:27px}
+.route h3{position:relative}
+.route h3:before{content:"";position:absolute;left:-36px;top:6px;width:13px;height:13px;background:var(--lav);border:1px solid;border-radius:50%}
+.route h3:nth-of-type(2):before{background:var(--lime)}
+.review{font-size:14px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.review a{display:block;margin-top:9px}
+@media(max-width:1000px){
+main{gap:4%;grid-template-columns:1fr 1.07fr}.wrap{width:94%}.viewers .choice{font-size:13px}.choice{font-size:14px;gap:6px}.actions{gap:15px}.slipBox{width:87%}.slip{padding:24px 20px}.eye{width:85px;right:-23px}.slip h2{font-size:22px}.item b{font-size:15px}.board{padding:16px}.primary,.more{font-size:14px}.primary{padding:14px 16px}.intro{font-size:16px}}
+@media(max-width:800px){
+.wrap{width:90%;max-width:555px}nav{height:65px}.brand{font-size:23px}.brand svg{width:34px}.navlinks{gap:14px;font-size:14px}main{display:flex;flex-direction:column;gap:18px;align-items:stretch;padding:26px 0 20px}.board{min-height:0}.actions{margin-top:15px}h1{font-size:clamp(52px,12vw,73px);margin:12px 0 15px}.intro{max-width:none}.group{margin-top:17px}.viewers .choice{height:64px}.slipBox{margin:24px auto}.slip h2{font-size:21px}.slip .mini{font-size:10px}.item{height:39px;font-size:14px}footer{flex-direction:column;align-items:flex-start;gap:12px}.navlinks button:first-child{display:none}#hint{margin-top:7px;font-size:12px;min-height:auto}dialog{padding:23px}.slipBox{width:88%}dialog h2{font-size:31px}.label{font-size:11px}.maskBtn{font-size:14px}.board .row .status{font-size:10px}}
+@media(max-width:420px){.choice{font-size:13px}.viewers .choice{font-size:12px}.board{padding:12px}.slip{padding:23px 15px}.slip h2{font-size:19px}.eye{width:73px;right:-22px}.primary{font-size:13px;padding:13px}.more{font-size:13px}.actions{justify-content:space-between;gap:6px}.seal{font-size:11px}.slipBox{width:92%}.item{gap:4px;font-size:13px}.maskBtn{font-size:12px}.maskBtn .hidden{width:64px}.label{letter-spacing:.6px}#explanation{padding:13px 14px}.switch .choice svg{display:none}.navlinks{gap:11px}.navlinks button{font-size:13px}.brand{gap:5px}.brand svg{width:29px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="PeekSlip">
+ <div class="brand"><svg width="43" height="35" viewBox="0 0 46 36" aria-hidden="true"><path d="M1 18Q23-12 45 18Q23 48 1 18Z" fill="#c4b5ff" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="18" r="10"/><circle cx="26" cy="15" r="3" fill="#e5fa77"/></svg>PeekSlip</div>
+ <div class="navlinks"><button id="learn"></button><button id="sources"></button><button id="lang"></button></div>
+</nav>
+<main>
+<section>
+ <div class="label" id="eyebrow"></div>
+ <h1 id="headline"></h1>
+ <p class="intro" id="intro"></p>
+ <div class="group" role="group" aria-labelledby="method"><span class="mini" id="method"></span>
+ <div class="switch"><button class="choice" id="public"></button><button class="choice" id="private"></button></div></div>
+ <div class="group" role="group" aria-labelledby="who"><span class="mini" id="who"></span>
+ <div class="viewers"><button class="choice" id="chain"></button><button class="choice" id="prover"></button><button class="choice" id="shot"></button></div>
+ <p id="hint"></p></div>
+ <div class="actions"><button class="primary" id="quiz"></button><button class="more" id="edges"></button></div>
+</section>
+<section class="board" id="board" aria-labelledby="preview">
+ <div class="row"><span class="status" id="preview"></span><button id="reset" class="reset"></button></div>
+ <div class="slipBox">
+  <div class="slip"><h2 id="title"></h2><div id="sub" class="mini"></div><div class="hr"></div>
+   <div id="fields"></div><div class="hr"></div>
+   <div class="line"><div class="bars" aria-hidden="true"></div><span class="seal" id="count" aria-live="polite"></span></div>
+  </div>
+  <svg class="eye" viewBox="0 0 120 120" aria-hidden="true">
+   <path d="M60 4 70 16 85 9 89 25 106 25 103 42 118 50 107 62 117 77 101 83 102 100 85 98 79 114 65 105 53 117 44 103 28 110 26 92 9 91 14 75 1 65 14 54 4 39 21 34 21 17 39 21 46 7 55 15Z" fill="#e5fa77" stroke="#1c1b22" stroke-width="2.5" stroke-linejoin="round"/>
+   <g stroke="#1c1b22" stroke-width="2.7" fill="#fffef6"><ellipse cx="48" cy="53" rx="12" ry="17"/><ellipse cx="73" cy="53" rx="12" ry="17"/><path d="M43 78Q61 91 79 78" fill="none" stroke-linecap="round"/></g>
+   <g fill="#1c1b22" id="pupils"><ellipse cx="43" cy="57" rx="6" ry="8"/><ellipse cx="68" cy="57" rx="6" ry="8"/></g>
+  </svg>
+ </div>
+ <div id="explanation" aria-live="polite"></div>
+</section>
+</main>
+<footer><span id="notice"></span><div class="links"><a href="https://docs.anoma.net/anoma-pay-introduction" target="_blank" rel="noopener noreferrer" id="docs"></a><a href="https://github.com/zhangtianruiwork-droid/peekslip" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="row"><span class="label" id="tag"></span><button class="close" id="close"></button></div><div id="detail"></div></dialog>
+<noscript>Enable JavaScript to explore this offline lesson. 请启用 JavaScript 运行离线演示。</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>',
+ eye:'<path d="M1 12Q12-3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3.4"/>',
+ server:'<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1M7 17.5h1"/>',
+ shot:'<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="7" y="7" width="10" height="10" rx="2"/>',
+ arrow:'<path d="M3 12h18m-7-7 7 7-7 7"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ gift:'<path d="M3 8h18v4H3zM5 12v9h14v-9m-7-4v13M12 8C3 8 4 1 8 3q2 1 4 5c9 0 8-7 4-5q-2 1-4 5Z"/>',
+ reset:'<path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/>',
+ route:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/>'
+};
+const icon=(name,n=20)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>';
+let zh=location.hash==='#zh', shield=false, viewer=0, covered=0, step=0, score=0;
+const t=(en,cn)=>zh?cn:en;
+const values=['0x12…9A','0x8B…24','USDC','28.00'];
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.title=t('PeekSlip | Who can see your gift?','PeekSlip | 谁能看见你的礼金？');
+ const labels={
+  lang:t('中文','English'),learn:t('How it works','使用说明'),sources:t('Sources','资料来源'),
+  eyebrow:t('Privacy lab  /  BNB Smart Chain','隐私实验室  /  BNB Smart Chain'),
+  headline:t('Who can see<br>your <em>gift?</em>','谁能看见<br>你的<em>礼金？</em>'),
+  intro:t('A friend sends a birthday gift. Compare a public transfer with AnomaPay, then see what a screenshot gives away.','朋友发来一笔生日礼金。对比普通转账和 AnomaPay 隐私转账，再看看截图会透露什么。'),
+  method:t('01  /  Choose a transfer','01  /  选择转账方式'),who:t('02  /  Choose a viewer','02  /  选择观察者'),
+  public:icon('globe',18)+t('Public transfer','普通转账'),private:icon('lock',18)+t('AnomaPay shielded','AnomaPay 隐私转账'),
+  chain:icon('eye',23)+t('Onchain public','链上旁观者'),prover:icon('server',23)+t('Proving service','证明服务商'),shot:icon('shot',23)+t('Screenshot','截图接收人'),
+  hint:viewer===2?t('Tap any value on the slip to cover or uncover it.','点按小票上的任意数值即可遮盖或显示。'):shield?t('Inside the shielded pool. See “Pool edges” for entry and exit.','当前为池内转账。点“进出隐私池”了解存入和提取。'):t('Switch to AnomaPay to inspect the proving service.','切换到 AnomaPay 可查看证明服务商的视角。'),
+  quiz:t('Take the 3-question quiz','做三道小测验')+icon('arrow',18),edges:icon('route',19)+t('Pool edges','进出隐私池'),
+  preview:icon('eye',16)+t('Viewer preview','观察者视角'),reset:icon('reset',16)+t('Reset','重置'),
+  title:icon('gift',25)+t('Birthday gift','生日礼金'),sub:t('Simulation','虚拟演示')+'  /  '+(viewer===2?t('Shared image','分享的截图'):shield?'AnomaPay':t('Public BSC','普通转账')),
+  notice:t('Independent teaching demo · Fictional data · No wallet connection','独立教学演示 · 全部为虚构数据 · 不连接钱包'),docs:t('AnomaPay docs ↗','AnomaPay 文档 ↗'),close:icon('close',18)
+ };
+ for(const [k,v] of Object.entries(labels))$(k).innerHTML=v;
+ $('close').setAttribute('aria-label',t('Close','关闭'));
+ $('public').setAttribute('aria-pressed',!shield);$('private').setAttribute('aria-pressed',shield);
+ ['chain','prover','shot'].forEach((id,i)=>$(id).setAttribute('aria-pressed',viewer===i));
+ $('prover').disabled=!shield;$('board').dataset.view=viewer;
+ $('pupils').setAttribute('transform','translate('+(viewer===1?7:viewer===2?4:0)+',0)');
+ draw();
+}
+function draw(){
+ const mask=viewer===2?covered:viewer===0&&shield?15:0;
+ const names=t(['Sender','Recipient','Token','Amount'],['发送地址','接收地址','代币','金额']);
+ let shown=0;
+ $('fields').innerHTML=values.map((value,i)=>{
+  const hidden=!!(mask&(1<<i));
+  if(!hidden)shown++;
+  const val=hidden?'<span class="hidden" role="img" aria-label="'+t('Hidden','已遮盖')+'"></span>':'<b>'+value+'</b>';
+  const btn='<button id="cover'+i+'" class="maskBtn" aria-label="'+(hidden?t('Reveal ','显示'):t('Cover ','遮盖'))+names[i]+'">'+val+icon(hidden?'eye':'lock',15)+'</button>';
+  return '<div class="item"><span>'+names[i]+'</span>'+(viewer===2?btn:val)+'</div>';
+ }).join('');
+ if(viewer===2)values.forEach((_,i)=>$('cover'+i).onclick=()=>{covered^=1<<i;draw();$('cover'+i).focus({preventScroll:true})});
+ $('count').textContent=shown+t(' / 4 visible',' / 4 项可见');
+ let heading,body;
+ if(viewer===2){
+  heading=shown?t('The image tells its own story.','截图会把信息暴露出去。'):t('Four fields covered. What else is in frame?','四项都遮住了。画面里还有什么？');
+  body=shown?t('This mock screenshot comes from the sender, not a block explorer. Tap the values to hide them before sharing.','这是模拟的发送方截图，和区块浏览器所见不同。点按数值，试着在分享之前遮住它们。'):t('The gift label is still visible. Time, notifications or a profile photo can also identify someone. This exercise only changes a preview.','“生日礼金”字样仍然可见。时间、通知或头像也可能暴露身份。这只是预览练习。');
+ }else if(viewer===1){
+  heading=t('The prover briefly sees all four.','证明服务商能暂时看到这四项。');
+  body=t('AnomaPay’s proving service and its data center process these details to produce a proof. Seeing them gives neither the authority to spend your funds.','AnomaPay 的证明服务商及其数据中心生成证明时能暂时看到这些信息。可见这些数据并不赋予它们使用你资金的权限。');
+ }else if(shield){
+  heading=t('The public sees contract activity.','公众能看到合约交互。');
+  body=t('For a transfer inside AnomaPay, a chain observer cannot read these four fields. Try the proving service or a shared screenshot to see the limits.','AnomaPay 池内转账的这四项不会直接展示给链上观察者。切换到证明服务商或截图接收人，看看隐私的边界。');
+ }else{
+  heading=t('Anyone can read all four fields.','任何人都能查看这四项。');
+  body=t('A standard token transfer on BNB Smart Chain exposes both addresses, the token and amount. An address alone doesn’t tell you a person’s name.','普通代币转账会在 BNB Smart Chain 公开双方地址、代币和金额。单看地址无法直接得知真实姓名。');
+ }
+ $('explanation').innerHTML='<h3>'+heading+'</h3><p>'+body+'</p>';
+}
+function show(tag,title,body){
+ $('tag').textContent=tag;
+ $('detail').innerHTML='<h2 id="modalTitle" tabindex="-1">'+title+'</h2>'+body;
+ if(!$('dialog').open)$('dialog').showModal();
+ $('modalTitle').focus();$('dialog').scrollTop=0;
+}
+function edges(){
+ const steps=t([
+  ['Deposit','The wallet address moving tokens into the pool is visible onchain.'],
+  ['Shielded transfer','Public observers see protocol activity. The four payment fields are hidden from them. The proving service processes the details.'],
+  ['Withdrawal','The destination wallet address is visible onchain. That alone does not establish who paid whom inside the pool.']
+ ],[
+  ['存入','将代币转入隐私池的钱包地址在链上可见。'],
+  ['池内转账','公众能看到协议交互，看不到四项转账信息。证明服务商在处理期间可见这些信息。'],
+  ['提取','接收提取资金的外部钱包地址在链上可见。仅此无法证明池内的付款关系。']
+ ]);
+ show('AnomaPay  /  BSC',t('Privacy changes at the edges.','隐私边界随阶段变化。'),'<div class="route">'+steps.map(([a,b])=>'<h3>'+a+'</h3><p>'+b+'</p>').join('')+'</div><button id="inside" class="primary">'+t('Inspect the shielded step','查看池内转账')+icon('arrow',17)+'</button>');
+ $('inside').onclick=()=>{$('dialog').close();shield=true;viewer=0;render();$('private').focus()};
+}
+function ask(){
+ const questions=t([
+ ['Which fields can a public observer read on an internal shielded transfer?',['Both addresses','Only the amount','None of these four fields'],2,'AnomaPay hides both parties, token and amount from chain observers. Contract activity is still visible.'],
+ ['Who temporarily processes the transfer details?',['The proving service and its data center','Anyone using a block explorer','Nobody at all'],0,'The prover sees the submitted details during processing. That alone does not grant spending authority.'],
+ ['You cover all four fields in a screenshot. What can still give context away?',['Nothing else can be visible','A label, an avatar or a notification','The proving service’s signing key'],1,'Anything left in the picture may be shared. Deposit and withdrawal addresses can also be public onchain.']
+ ],[
+ ['公众能在池内隐私转账中直接读到哪些字段？',['双方的地址','仅金额','四项都无法直接读取'],2,'AnomaPay 隐藏了双方、代币和金额。链上仍能看到合约交互。'],
+ ['谁在处理期间能暂时看到转账细节？',['证明服务商及其数据中心','任一区块浏览器访客','谁也看不到'],0,'证明服务商能看到提交的信息，仅凭这些信息无法支配资金。'],
+ ['遮住截图中的四项后，还有什么可能透露背景信息？',['再也不会透露任何信息','标签、头像或通知','证明服务商的签名私钥'],1,'图片中剩余的信息都可能随之公开。存入和提取地址也可能在链上可见。']
+ ]);
+ if(step===3){
+  show(t('Quick check  /  Results','小测验  /  结果'),score+t(' out of 3 correct',' / 3 题正确'),'<p>'+t('Before sharing, check three things. Who is looking? Which part of the transfer is this? What did you reveal outside the app?','分享前想一想。谁在看？处于转账的哪个阶段？你又在应用外透露了什么？')+'</p><button class="primary" id="retry">'+t('Try again','再试一次')+icon('reset',16)+'</button>');
+  $('retry').onclick=start;return;
+ }
+ const [q,options,answer,note]=questions[step];
+ show(t('Quick check','小测验')+'  /  0'+(step+1)+' — 03',q,options.map((x,i)=>'<button class="answer" id="ans'+i+'"><b>'+'ABC'[i]+'</b>'+x+'</button>').join('')+'<div id="feedback" role="status"></div>');
+ options.forEach((x,i)=>$('ans'+i).onclick=()=>{
+  const ok=i===answer;if(ok)score++;
+  options.forEach((_,j)=>{$('ans'+j).disabled=true});
+  if(!ok)$('ans'+i).classList.add('wrong');$('ans'+answer).classList.add('right');
+  $('feedback').innerHTML='<p><strong>'+(ok?t('Correct. ','答对了。'):t('Answer ','正确选项为 ')+'ABC'[answer]+t('. ','。'))+'</strong>'+note+'</p><button class="primary" id="next">'+(step===2?t('See results','查看结果'):t('Next question','下一题'))+icon('arrow',17)+'</button>';
+  $('next').onclick=()=>{step++;ask()};$('next').focus();
+ });
+}
+function start(){step=score=0;ask()}
+$('quiz').onclick=start;$('edges').onclick=edges;$('close').onclick=()=>$('dialog').close();
+$('sources').onclick=()=>show(t('References','资料来源'),t('What this model covers','模拟范围'),'<p>'+t('The four fields represent a standard token transfer or a shielded payment inside AnomaPay on BNB Smart Chain. Addresses are shortened examples. The gift label and the screenshot are fictional.','四项字段对照 BNB Smart Chain 上的普通代币转账和 AnomaPay 池内转账。地址为缩写示例，礼物标签和截图均为虚构。')+'</p><p>'+t('Based on documentation reviewed on 26 December 2026. No live integration, proof generation, trading or wallet access. This does not model swaps, network tracking or every possible inference.','依据 2026 年 12 月 26 日查阅的文档。本工具不接入真实服务，不生成证明、不交易、不读取钱包。未模拟兑换、网络追踪或所有推断情形。')+'</p><div class="review">'+[['introduction',t('Supported networks','支持网络')],['privacy-guarantees',t('Deposits and withdrawals','存入与提取')],['trust-model',t('Who sees the data','数据可见范围')]].map(([url,label])=>'<a href="https://docs.anoma.net/anoma-pay-'+url+'" target="_blank" rel="noopener noreferrer">AnomaPay · '+label+' ↗</a>').join('')+'</div>');
+$('learn').onclick=()=>show('PeekSlip',t('One gift, three perspectives.','一份礼金，三种视角。'),'<p>'+t('Start with a public payment. Switch to AnomaPay and compare the receipt as a public observer and as the service generating a proof.','先看普通支付。再切换至 AnomaPay，从链上旁观者和证明服务商的视角对比小票。')+'</p><p>'+t('Choose Screenshot and tap the values to hide them. Only the simulated picture changes. This page never reads your screen or edits real images.','选择截图接收人，点按字段进行遮盖。此操作只改变模拟图，不会读取你的屏幕或编辑真实图片。')+'</p><p>'+t('Try the three questions when you’re ready. Everything runs in this tab. No sign-in or real information needed.','准备好后可以完成三道小测验。所有操作在此页面内运行，无需登录或提供真实资料。')+'</p>');
+$('lang').onclick=()=>{zh=!zh;render()};
+$('reset').onclick=()=>{shield=false;viewer=covered=0;render()};
+['public','private'].forEach((id,i)=>$(id).onclick=()=>{shield=!!i;if(!shield&&viewer===1)viewer=0;render()});
+['chain','prover','shot'].forEach((id,i)=>$(id).onclick=()=>{viewer=i;render()});
+render();
+</script>
+</body>
+</html>
