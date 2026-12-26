@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A hands-on lesson about AnomaPay and payment privacy on BNB Smart Chain. Follow a fictional gift, take a quiz and try redacting a screenshot.">
+<meta name="description" content="Follow one gift through AnomaPay on BNB Smart Chain, test what is visible and cover details in a screenshot locally.">
+<meta property="og:title" content="PeekSlip · Who can see your gift?">
+<meta property="og:image" content="https://zhangtianruiwork-droid.github.io/peekslip/card.png">
+<meta property="og:description" content="Three views of one birthday gift. Learn what AnomaPay shields and what a screenshot reveals.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>PeekSlip | Who can see your gift?</title>
@@ -77,7 +81,8 @@ h1 em:after{content:"";position:absolute;left:2%;bottom:5%;width:101%;height:22%
 .maskBtn:hover{background:#ede9fe}
 .maskBtn .hidden{width:90px;height:16px}
 footer{border-top:1px solid var(--line);font-size:13px;color:#5e5b63;padding:20px 0;gap:16px}
-footer .links{display:flex;gap:23px}
+footer .links{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}
+footer .links a{white-space:nowrap}
 dialog{background:var(--paper);color:var(--ink);padding:32px 36px 35px;width:min(560px,94vw);max-height:90dvh;overflow:auto;border:1.5px solid;border-radius:23px;box-shadow:7px 8px 0 #16141e}
 dialog::backdrop{background:#17132285;backdrop-filter:blur(3px)}
 dialog h2{font:normal 36px/1.14 Georgia,serif;letter-spacing:-1.3px;margin:13px 0 18px}
@@ -100,6 +105,38 @@ main{gap:4%;grid-template-columns:1fr 1.07fr}.wrap{width:94%}.viewers .choice{fo
 @media(max-width:800px){
 .wrap{width:90%;max-width:555px}nav{height:65px}.brand{font-size:23px}.brand svg{width:34px}.navlinks{gap:14px;font-size:14px}main{display:flex;flex-direction:column;gap:18px;align-items:stretch;padding:26px 0 20px}.board{min-height:0}.actions{margin-top:15px}h1{font-size:clamp(52px,12vw,73px);margin:12px 0 15px}.intro{max-width:none}.group{margin-top:17px}.viewers .choice{height:64px}.slipBox{margin:24px auto}.slip h2{font-size:21px}.slip .mini{font-size:10px}.item{height:39px;font-size:14px}footer{flex-direction:column;align-items:flex-start;gap:12px}.navlinks button:first-child{display:none}#hint{margin-top:7px;font-size:12px;min-height:auto}dialog{padding:23px}.slipBox{width:88%}dialog h2{font-size:31px}.label{font-size:11px}.maskBtn{font-size:14px}.board .row .status{font-size:10px}}
 @media(max-width:420px){.choice{font-size:13px}.viewers .choice{font-size:12px}.board{padding:12px}.slip{padding:23px 15px}.slip h2{font-size:19px}.eye{width:73px;right:-22px}.primary{font-size:13px;padding:13px}.more{font-size:13px}.actions{justify-content:space-between;gap:6px}.seal{font-size:11px}.slipBox{width:92%}.item{gap:4px;font-size:13px}.maskBtn{font-size:12px}.maskBtn .hidden{width:64px}.label{letter-spacing:.6px}#explanation{padding:13px 14px}.switch .choice svg{display:none}.navlinks{gap:11px}.navlinks button{font-size:13px}.brand{gap:5px}.brand svg{width:29px}}
+#studio{font-size:14px;display:flex;align-items:center;gap:7px;border:1.4px solid;border-radius:30px;padding:8px 14px;background:var(--lime)}
+#studio:hover{text-decoration:none;box-shadow:0 2px 0 var(--ink)}
+#local{width:min(966px,96vw);padding:25px 30px 30px;max-height:94dvh}
+#local h2{margin:8px 0 16px}
+.bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr);gap:26px;align-items:center}
+.stage{display:grid;place-items:center;border:1px solid #9691a0;background:radial-gradient(#4d356e38 0.8px,transparent 0.9px) 0 0/13px 13px,var(--lav);border-radius:16px;padding:21px;position:relative;min-height:200px}
+#surface{display:block;max-width:100%;max-height:54dvh;width:auto;height:auto;touch-action:none;cursor:crosshair;box-shadow:0 5px 15px #38246433;background:white}
+.tools h3{margin:0 0 8px;font-size:21px;line-height:1.3}
+.tools p{font-size:15px;margin:0 0 15px;line-height:1.48}
+.toolrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolrow button,.tools .small{font-weight:600;padding:10px 13px;border:1px solid #716d7e;border-radius:9px;font-size:14px;background:#fffdf8}
+.toolrow button:enabled:hover,.tools .small:enabled:hover{background:#eee9fe}
+.tools button:disabled{opacity:.45;cursor:default;transform:none}
+.tools .primary{margin:12px 0;width:100%}
+#sampleMasks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:15px}
+#sampleMasks[hidden]{display:none}
+#sampleMasks button{display:flex;align-items:center;gap:6px;padding:10px 8px;font-size:14px;text-align:left}
+#sampleMasks button[aria-pressed=true]{background:var(--ink);color:white}
+#sampleMasks button[aria-pressed=true]:hover{background:#474454}
+#localStatus{color:var(--ink);font-weight:600;margin-bottom:10px}
+#scan{font:600 14px/1.35 Arial,"Microsoft YaHei",sans-serif;display:flex;align-items:center;gap:6px;padding:10px 12px;background:#e8e0ff;border:1px solid var(--ink);border-radius:9px;width:100%;justify-content:center;margin-bottom:10px}
+#scan:enabled:hover{background:#d6caff}
+.tools .tip{margin:0;font-size:13px;color:var(--muted)}
+.checkline{display:flex;align-items:flex-start;gap:7px;cursor:pointer;font-size:14px;line-height:1.4}
+.checkline input{width:17px;height:17px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.localHeader{margin-bottom:6px}
+.localHeader .label:before{background:#b6e5bc}
+.navlinks{gap:22px}
+.inlineTool{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-top:6px}
+@media(max-width:800px){#local{padding:18px 17px 20px}.bench{grid-template-columns:minmax(0,1fr);gap:18px}.stage{padding:10px}#surface{max-height:39dvh}#local h2{font-size:27px}.tools p{margin-bottom:10px}.tools h3{font-size:18px}.navlinks{gap:12px}#studio{padding:7px 10px;font-size:13px}#studio svg{display:none}}
+@media(max-width:510px){.navlinks #sources{display:none}#studio{padding:6px 9px;font-size:12px}#lang{padding:6px 10px}.brand{font-size:21px}.navlinks{gap:7px}#sampleMasks button{font-size:13px}.tools p{font-size:14px}}
+@media(min-width:511px){#refsSmall{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -107,7 +144,7 @@ main{gap:4%;grid-template-columns:1fr 1.07fr}.wrap{width:94%}.viewers .choice{fo
 <div class="wrap">
 <nav aria-label="PeekSlip">
  <div class="brand"><svg width="43" height="35" viewBox="0 0 46 36" aria-hidden="true"><path d="M1 18Q23-12 45 18Q23 48 1 18Z" fill="#c4b5ff" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="18" r="10"/><circle cx="26" cy="15" r="3" fill="#e5fa77"/></svg>PeekSlip</div>
- <div class="navlinks"><button id="learn"></button><button id="sources"></button><button id="lang"></button></div>
+ <div class="navlinks"><button id="learn"></button><button id="sources"></button><button id="studio"></button><button id="lang"></button></div>
 </nav>
 <main>
 <section>
@@ -137,9 +174,29 @@ main{gap:4%;grid-template-columns:1fr 1.07fr}.wrap{width:94%}.viewers .choice{fo
  <div id="explanation" aria-live="polite"></div>
 </section>
 </main>
-<footer><span id="notice"></span><div class="links"><a href="https://docs.anoma.net/anoma-pay-introduction" target="_blank" rel="noopener noreferrer" id="docs"></a><a href="https://github.com/zhangtianruiwork-droid/peekslip" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+<footer><span id="notice"></span><div class="links"><button id="refsSmall"></button><a href="https://zhangtianruiwork-droid.github.io/peekslip/pitch.html" id="movie" target="_blank" rel="noopener noreferrer"></a><a href="https://docs.anoma.net/anoma-pay-introduction" target="_blank" rel="noopener noreferrer" id="docs"></a><a href="https://github.com/zhangtianruiwork-droid/peekslip" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
 </div>
 <dialog id="dialog" aria-labelledby="modalTitle"><div class="row"><span class="label" id="tag"></span><button class="close" id="close"></button></div><div id="detail"></div></dialog>
+<dialog id="local" aria-labelledby="localTitle">
+ <div class="row localHeader"><span class="label" id="localLabel"></span><button class="close" id="exitStudio"></button></div>
+ <h2 id="localTitle"></h2>
+ <div class="bench">
+  <div class="stage"><canvas id="surface" width="900" height="720" role="img" aria-describedby="howMask"></canvas></div>
+  <div class="tools">
+   <h3 id="fileLabel"></h3>
+   <p id="howMask"></p>
+   <div class="toolrow"><button id="openImage"></button><button id="example"></button><button id="undo"></button></div>
+   <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <button id="scan"></button>
+   <div id="sampleMasks"></div>
+   <p aria-live="polite" id="localStatus"></p>
+   <label class="checkline"><input id="reviewed" type="checkbox"><span id="reviewText"></span></label>
+   <button id="savePng" class="primary" disabled></button>
+   <p class="tip" id="localTip"></p>
+   <a class="tip" href="https://github.com/zhangtianruiwork-droid/peekslip#detector" id="methodLink" rel="noopener noreferrer" target="_blank"></a>
+  </div>
+ </div>
+</dialog>
 <noscript>Enable JavaScript to explore this offline lesson. 请启用 JavaScript 运行离线演示。</noscript>
 <script>
 'use strict';
@@ -163,18 +220,20 @@ function render(){
  document.documentElement.lang=zh?'zh-CN':'en';
  document.title=t('PeekSlip | Who can see your gift?','PeekSlip | 谁能看见你的礼金？');
  const labels={
-  lang:t('中文','English'),learn:t('How it works','使用说明'),sources:t('Sources','资料来源'),
+  lang:t('中文','English'),learn:t('How it works','使用说明'),sources:t('Sources','资料来源'),refsSmall:t('Sources','资料来源'),
+  studio:icon('shot',17)+t('Redact locally','本地遮盖'),
+  movie:t('Watch demo ↗','看演示 ↗'),methodLink:t('How the detector was tested ↗','检测模型与测试结果 ↗'),
   eyebrow:t('Privacy lab  /  BNB Smart Chain','隐私实验室  /  BNB Smart Chain'),
   headline:t('Who can see<br>your <em>gift?</em>','谁能看见<br>你的<em>礼金？</em>'),
   intro:t('A friend sends a birthday gift. Compare a public transfer with AnomaPay, then see what a screenshot gives away.','朋友发来一笔生日礼金。对比普通转账和 AnomaPay 隐私转账，再看看截图会透露什么。'),
   method:t('01  /  Choose a transfer','01  /  选择转账方式'),who:t('02  /  Choose a viewer','02  /  选择观察者'),
   public:icon('globe',18)+t('Public transfer','普通转账'),private:icon('lock',18)+t('AnomaPay shielded','AnomaPay 隐私转账'),
-  chain:icon('eye',23)+t('Onchain public','链上旁观者'),prover:icon('server',23)+t('Proving service','证明服务商'),shot:icon('shot',23)+t('Screenshot','截图接收人'),
+  chain:icon('eye',23)+t('Chain observer','链上旁观者'),prover:icon('server',23)+t('Proving service','证明服务商'),shot:icon('shot',23)+t('Screenshot','截图接收人'),
   hint:viewer===2?t('Tap any value on the slip to cover or uncover it.','点按小票上的任意数值即可遮盖或显示。'):shield?t('Inside the shielded pool. See “Pool edges” for entry and exit.','当前为池内转账。点“进出隐私池”了解存入和提取。'):t('Switch to AnomaPay to inspect the proving service.','切换到 AnomaPay 可查看证明服务商的视角。'),
   quiz:t('Take the 3-question quiz','做三道小测验')+icon('arrow',18),edges:icon('route',19)+t('Pool edges','进出隐私池'),
   preview:icon('eye',16)+t('Viewer preview','观察者视角'),reset:icon('reset',16)+t('Reset','重置'),
   title:icon('gift',25)+t('Birthday gift','生日礼金'),sub:t('Simulation','虚拟演示')+'  /  '+(viewer===2?t('Shared image','分享的截图'):shield?'AnomaPay':t('Public BSC','普通转账')),
-  notice:t('Independent teaching demo · Fictional data · No wallet connection','独立教学演示 · 全部为虚构数据 · 不连接钱包'),docs:t('AnomaPay docs ↗','AnomaPay 文档 ↗'),close:icon('close',18)
+  notice:t('Independent demo · Fictional gift · No wallet connection','独立教学演示 · 虚构礼金 · 不连接钱包'),docs:t('AnomaPay docs ↗','AnomaPay 文档 ↗'),close:icon('close',18)
  };
  for(const [k,v] of Object.entries(labels))$(k).innerHTML=v;
  $('close').setAttribute('aria-label',t('Close','关闭'));
@@ -212,6 +271,11 @@ function draw(){
   body=t('A standard token transfer on BNB Smart Chain exposes both addresses, the token and amount. An address alone doesn’t tell you a person’s name.','普通代币转账会在 BNB Smart Chain 公开双方地址、代币和金额。单看地址无法直接得知真实姓名。');
  }
  $('explanation').innerHTML='<h3>'+heading+'</h3><p>'+body+'</p>';
+ if(viewer===2){
+  const action=document.createElement('button');action.className='inlineTool';action.id='tryStudio';
+  action.innerHTML=t('Try the local redaction tool','试试本地截图遮盖工具')+icon('arrow',15);
+  action.onclick=openStudio;$('explanation').append(action);
+ }
 }
 function show(tag,title,body){
  $('tag').textContent=tag;
@@ -259,7 +323,238 @@ function ask(){
 function start(){step=score=0;ask()}
 $('quiz').onclick=start;$('edges').onclick=edges;$('close').onclick=()=>$('dialog').close();
 $('sources').onclick=()=>show(t('References','资料来源'),t('What this model covers','模拟范围'),'<p>'+t('The four fields represent a standard token transfer or a shielded payment inside AnomaPay on BNB Smart Chain. Addresses are shortened examples. The gift label and the screenshot are fictional.','四项字段对照 BNB Smart Chain 上的普通代币转账和 AnomaPay 池内转账。地址为缩写示例，礼物标签和截图均为虚构。')+'</p><p>'+t('Based on documentation reviewed on 26 December 2026. No live integration, proof generation, trading or wallet access. This does not model swaps, network tracking or every possible inference.','依据 2026 年 12 月 26 日查阅的文档。本工具不接入真实服务，不生成证明、不交易、不读取钱包。未模拟兑换、网络追踪或所有推断情形。')+'</p><div class="review">'+[['introduction',t('Supported networks','支持网络')],['privacy-guarantees',t('Deposits and withdrawals','存入与提取')],['trust-model',t('Who sees the data','数据可见范围')]].map(([url,label])=>'<a href="https://docs.anoma.net/anoma-pay-'+url+'" target="_blank" rel="noopener noreferrer">AnomaPay · '+label+' ↗</a>').join('')+'</div>');
-$('learn').onclick=()=>show('PeekSlip',t('One gift, three perspectives.','一份礼金，三种视角。'),'<p>'+t('Start with a public payment. Switch to AnomaPay and compare the receipt as a public observer and as the service generating a proof.','先看普通支付。再切换至 AnomaPay，从链上旁观者和证明服务商的视角对比小票。')+'</p><p>'+t('Choose Screenshot and tap the values to hide them. Only the simulated picture changes. This page never reads your screen or edits real images.','选择截图接收人，点按字段进行遮盖。此操作只改变模拟图，不会读取你的屏幕或编辑真实图片。')+'</p><p>'+t('Try the three questions when you’re ready. Everything runs in this tab. No sign-in or real information needed.','准备好后可以完成三道小测验。所有操作在此页面内运行，无需登录或提供真实资料。')+'</p>');
+$('learn').onclick=()=>show('PeekSlip',t('One gift, three perspectives.','一份礼金，三种视角。'),'<p>'+t('Start with a public payment. Switch to AnomaPay and compare the receipt as a public observer and as the service generating a proof.','先看普通支付。再切换至 AnomaPay，从链上旁观者和证明服务商的视角对比小票。')+'</p><p>'+t('Choose Screenshot and tap the values on the simulated slip. Redact locally lets you save a separate PNG from a sample or a picture you choose. No screen access or image upload.','选择截图接收人，点按字段遮盖模拟小票。“本地遮盖”可用示例或自选图片另存一张 PNG。不读取屏幕，不上传图片。')+'</p><p>'+t('Try the three questions when you’re ready. Everything runs in this tab. No sign-in or real information needed.','准备好后可以完成三道小测验。所有操作在此页面内运行，无需登录或提供真实资料。')+'</p>');
+$('refsSmall').onclick=()=>$('sources').click();
+// Each editor session owns its pixels. Only a new, flattened canvas is exported.
+const surface=$('surface'),ctx=surface.getContext('2d',{alpha:false,willReadFrequently:true});
+let source=null,boxes=[],drag=null,localFile=false,revision=0;
+const presets=[
+ [554,62,302,58],[489,264,364,59],[489,348,364,59],[489,432,364,59],[489,516,364,59],[43,620,812,55]
+];
+function sample(){
+ const canvas=document.createElement('canvas');canvas.width=900;canvas.height=720;
+ const c=canvas.getContext('2d');
+ c.fillStyle='#fffef8';c.fillRect(0,0,900,720);
+ c.fillStyle='#23212b';c.fillRect(0,0,900,15);
+ function label(x,y,s,font,right=false,color='#1c1b22'){
+  c.font=font;c.textAlign=right?'right':'left';c.fillStyle=color;c.fillText(s,x,y);
+ }
+ label(55,103,'PeekSlip','bold 44px Arial');
+ label(835,102,'18:42  ·  24 DEC','bold 29px Consolas',true);
+ label(55,197,t('Birthday gift','生日礼金'),'bold 51px Georgia, "Microsoft YaHei"');
+ c.fillStyle='#e5fa77';c.fillRect(593,146,247,63);
+ label(812,188,t('SAMPLE ONLY','虚构示例'),'bold 31px Consolas, "Microsoft YaHei"',true);
+ const ls=t(['Sender','Recipient','Token','Amount'],['发送地址','接收地址','代币','金额']);
+ const vs=['0x12…9A','0x8B…24','USDC','28.00'];
+ ls.forEach((s,i)=>{
+  const y=306+i*84;
+  c.fillStyle='#d5d3cc';c.fillRect(55,y-63,785,2);
+  label(55,y,s,'33px Arial, "Microsoft YaHei"',false,'#5b5861');
+  label(832,y,vs[i],'bold 40px Consolas',true);
+ });
+ c.fillStyle='#ede9ff';c.fillRect(35,610,830,76);
+ label(55,659,t('Memo   For Mia’s surprise party!','备注   给小米的惊喜派对！'),'bold 31px Arial, "Microsoft YaHei"');
+ return canvas;
+}
+function paint(extra){
+ ctx.fillStyle='white';ctx.fillRect(0,0,surface.width,surface.height);
+ ctx.drawImage(source,0,0);
+ ctx.fillStyle='#1c1b22';
+ for(const {rect} of boxes)ctx.fillRect(...rect);
+ if(extra)ctx.fillRect(...extra);
+}
+// Split runs of horizontal contrast into bands and then words. Row/column
+// statistics are evaluated locally. Pixel values never enter a language model.
+function ranges(projection,gap,minCount=1){
+ const out=[];let start=-1,last=-1;
+ for(let i=0;i<=projection.length;i++){
+  if(projection[i]>=minCount){if(start<0)start=i;last=i}
+  else if(start>=0 && (i-last>gap||i===projection.length)){out.push([start,last+1]);start=-1}
+ }
+ return out;
+}
+function candidates(input){
+ const w=input.width,h=input.height;
+ const data=input.getContext('2d').getImageData(0,0,w,h).data;
+ const hits=new Uint8Array(w*h),rows=new Uint16Array(h);
+ for(let y=0;y<h;y++){
+  for(let x=1,j=(y*w+1)*4;x<w;x++,j+=4){
+   if(Math.max(Math.abs(data[j]-data[j-4]),Math.abs(data[j+1]-data[j-3]),Math.abs(data[j+2]-data[j-2]))>=36){
+    hits[y*w+x]=1;rows[y]++;
+   }
+  }
+ }
+ const found=[];
+ for(const [a,b] of ranges(rows,2,4)){
+  const height=b-a;
+  if(height<4||height>160)continue;
+  const cols=new Uint16Array(w);
+  for(let y=a;y<b;y++)for(let x=0;x<w;x++)cols[x]+=hits[y*w+x];
+  for(const [l,r] of ranges(cols,Math.max(5,Math.round(height*.94)))){
+   const width=r-l;if(width<5)continue;
+   let total=0,peak=0,thin=0,solid=0,turns=0,hot=0,peakRow=0;
+   for(let x=l;x<r;x++){
+    const c=cols[x];total+=c;
+    if(c>0)hot++;if(c>=height*.85)solid++;
+    if(c>0&&c<=height*.28)thin++;
+    peak=Math.max(c,peak);
+   }
+   for(let y=a;y<b;y++){
+    let n=0;
+    for(let x=l;x<r;x++){n+=hits[y*w+x];if(y>a)turns+=Math.abs(hits[y*w+x]-hits[(y-1)*w+x])}
+    peakRow=Math.max(n,peakRow);
+   }
+   const features=[width/height,hot/width,total/(width*height),peak/height,thin/width,solid/width,turns/total,peakRow/width,peakRow*height/total,peakRow];
+   const px=Math.max(3,Math.ceil(height*.38)),py=Math.max(2,Math.ceil(height*.28));
+   const left=Math.max(0,l-px),top=Math.max(0,a-py);
+   found.push({features,rect:[left,top,Math.min(w,r+px)-left,Math.min(h,b+py)-top]});
+  }
+ }
+ return found;
+}
+// The tree can be rebuilt with train_detector.py. Each node holds
+// [feature, threshold, left, right] or a terminal 0/1.
+const textTree=[9,8.5,[3,0.24537037,[0,0.49444444,1,0],[9,7.5,[0,1.10357141,[3,0.26330534,[2,0.09986413,0,0],0],0],[3,0.44602273,0,1]]],[3,0.54884669,0,[8,1.02962965,0,[7,0.13088696,1,[6,0.02813652,1,1]]]]];
+function isText(features){
+ let node=textTree;
+ while(Array.isArray(node))node=features[node[0]]<=node[1]?node[2]:node[3];
+ return node===1;
+}
+function suggest(){
+ const scale=Math.min(1,1400/Math.max(source.width,source.height));
+ const c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(source.width*scale));c.height=Math.max(1,Math.round(source.height*scale));
+ const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(source,0,0,c.width,c.height);
+ const xScale=source.width/c.width,yScale=source.height/c.height;
+ const selected=candidates(c).filter(o=>isText(o.features));
+ if(selected.length>120||!selected.length){
+  $('localStatus').textContent=t('No clear layout found. Draw the covers yourself.','未找到清晰排版，请手动框选。');return;
+ }
+ const group=revision;
+ for(const {rect:[x,y,w,h]} of selected){
+  const l=Math.floor(x*xScale),u=Math.floor(y*yScale);
+  boxes.push({rect:[l,u,Math.ceil((x+w)*xScale)-l,Math.ceil((y+h)*yScale)-u],id:-2,group});
+ }
+ refreshEditor();
+}
+function syncExport(){
+ $('savePng').disabled=!boxes.length||!$('reviewed').checked||!!drag||!source;
+}
+function refreshEditor(){
+ revision++;$('reviewed').checked=false;drag=null;paint();
+ $('undo').disabled=!boxes.length;
+ const batch=boxes.filter(b=>b.id===-2);
+ $('scan').innerHTML=icon('shot',16)+(batch.length?t('Remove suggested covers','移除建议遮盖'):t('Find & cover text locally','本机识别并遮盖文字'));
+ $('scan').setAttribute('aria-pressed',batch.length>0);
+ $('sampleMasks').hidden=localFile;
+ $('fileLabel').textContent=localFile?t('Your local image','你的本地图片'):t('Practice on a sample','试试示例截图');
+ $('howMask').textContent=batch.length?t('Tap a suggestion to remove it. Drag over missed text. Check every edge before saving.','点按建议框可移除，拖动可补盖。保存前仔细检查边缘。'):localFile?t('Drag across the pixels you want to cover. Work on a copy and review every edge.','拖动框选需要遮盖的像素。请使用副本，仔细检查边缘。'):t('Use the shortcuts or draw a box on the image. Look beyond the four payment fields.','点击下方快捷键，或直接在图上拖动框选。别漏掉四项交易信息之外的线索。');
+ const names=t(['Time','Sender','Recipient','Token','Amount','Memo'],['时间','发送地址','接收地址','代币','金额','备注']);
+ for(let i=0;i<6;i++){
+  const selected=boxes.some(b=>b.id===i),button=$('preset'+i);
+  button.setAttribute('aria-pressed',selected);
+  button.innerHTML=icon(selected?'lock':'eye',16)+names[i];
+ }
+ $('localStatus').textContent=boxes.length+t(boxes.length===1?' area covered':' areas covered',' 处已遮盖')+' · '+surface.width+' × '+surface.height;
+ syncExport();
+}
+function replaceSource(bitmap,personal){
+ if(source?.close)source.close();
+ source=bitmap;localFile=personal;boxes=[];surface.width=source.width;surface.height=source.height;
+ refreshEditor();
+}
+function openStudio(){
+ $('localLabel').textContent=t('Offline tool  /  No upload','离线工具  /  不上传');
+ $('localTitle').textContent=t('What’s still in the picture?','截图里还透露了什么？');
+ $('exitStudio').innerHTML=icon('close',18);$('exitStudio').setAttribute('aria-label',t('Close and clear','关闭并清空'));
+ $('openImage').textContent=t('Open image','打开图片');$('example').textContent=t('Reset to sample','恢复示例');
+ $('undo').textContent=t('Undo','撤销');
+ $('reviewText').textContent=t('I checked the whole image, including labels, notifications and QR codes.','我已检查整张图片，包括标签、通知和二维码。');
+ $('savePng').innerHTML=t('Save covered PNG','保存遮盖后的 PNG')+icon('arrow',17);
+ $('localTip').textContent=t('The model flags text shapes. It can miss words, codes and pictures. Check manually. Close to clear. Never open keys or recovery phrases.','模型只判断文字形状，可能漏字、漏码或漏图。请手动复核。关闭即清空。请勿打开含私钥或助记词的图片。');
+ surface.setAttribute('aria-label',t('Image preview. Drag to add a solid cover.','图片预览，拖动添加实色遮盖。'));
+ $('sampleMasks').replaceChildren();
+ presets.forEach((rect,i)=>{
+  const btn=document.createElement('button');btn.id='preset'+i;btn.className='small';
+  btn.onclick=()=>{
+   if(localFile)return;
+   const k=boxes.findIndex(b=>b.id===i);
+   if(k>=0)boxes.splice(k,1);else boxes.push({rect,id:i});
+   refreshEditor();
+  };
+  $('sampleMasks').append(btn);
+ });
+ replaceSource(sample(),false);$('local').showModal();$('local').scrollTop=0;
+}
+$('studio').onclick=openStudio;
+$('exitStudio').onclick=()=>$('local').close();
+$('local').onclose=()=>{
+ revision++;source?.close?.();source=null;boxes=[];drag=null;surface.width=surface.height=1;
+ $('file').value='';$('reviewed').checked=false;localFile=false;$('localStatus').textContent='';syncExport();
+};
+$('openImage').onclick=()=>$('file').click();
+$('scan').onclick=()=>{
+ if(boxes.some(b=>b.id===-2)){boxes=boxes.filter(b=>b.id!==-2);refreshEditor()}
+ else suggest();
+};
+$('example').onclick=()=>replaceSource(sample(),false);
+$('undo').onclick=()=>{if(boxes.length){boxes.pop();refreshEditor()}};
+$('reviewed').onchange=syncExport;
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ const ticket=++revision;
+ $('reviewed').checked=false;syncExport();
+ try{
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
+  const img=await createImageBitmap(file);
+  if(ticket!==revision||!$('local').open){img.close();return}
+  if(img.width*img.height>16000000||Math.max(img.width,img.height)>8192){img.close();throw Error()}
+  replaceSource(img,true);
+ }catch{
+  if(ticket===revision)$('localStatus').textContent=t('Image not opened. Use a PNG, JPEG or WebP under 12 MB, 16 MP and 8192 px per side.','未能打开。请用 12 MB 以内、不超过 1600 万像素且单边不超过 8192 像素的 PNG、JPEG 或 WebP。');
+ }
+};
+function point(e){
+ const r=surface.getBoundingClientRect();
+ return [Math.max(0,Math.min(surface.width,(e.clientX-r.left)*surface.width/r.width)),
+         Math.max(0,Math.min(surface.height,(e.clientY-r.top)*surface.height/r.height))];
+}
+function rectAt(e){
+ const [x,y]=point(e),[a,b]=drag.start;
+ const l=Math.floor(Math.min(x,a)),u=Math.floor(Math.min(y,b));
+ return [l,u,Math.ceil(Math.max(x,a))-l,Math.ceil(Math.max(y,b))-u];
+}
+surface.onpointerdown=e=>{
+ if(drag||e.button!==0||!source)return;
+ surface.setPointerCapture(e.pointerId);drag={start:point(e),id:e.pointerId};syncExport();
+};
+surface.onpointermove=e=>{if(drag?.id===e.pointerId)paint(rectAt(e))};
+surface.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const rect=rectAt(e);
+ if(rect[2]>=2&&rect[3]>=2)boxes.push({rect,id:-1});
+ else{
+  const [px,py]=drag.start;
+  const k=boxes.findLastIndex(({rect:[x,y,w,h],id})=>id===-2&&px>=x&&px<x+w&&py>=y&&py<y+h);
+  if(k>=0)boxes.splice(k,1);
+ }
+ refreshEditor();
+};
+surface.onpointercancel=surface.onlostpointercapture=e=>{
+ if(drag?.id===e.pointerId){drag=null;paint();syncExport()}
+};
+$('savePng').onclick=()=>{
+ if(!source||!boxes.length||drag||!$('reviewed').checked)return;
+ const ticket=revision;
+ surface.toBlob(blob=>{
+  if(ticket!==revision||!$('local').open||!$('reviewed').checked)return;
+  if(!blob){$('localStatus').textContent=t('Could not export. Try a smaller image.','无法导出，请用较小图片重试。');return}
+  const link=document.createElement('a'),url=URL.createObjectURL(blob);
+  link.href=url;link.download='peekslip-covered.png';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  $('localStatus').textContent=t('PNG created. Check it again before sharing.','已生成 PNG，分享前请再核对。');
+ },'image/png');
+};
 $('lang').onclick=()=>{zh=!zh;render()};
 $('reset').onclick=()=>{shield=false;viewer=covered=0;render()};
 ['public','private'].forEach((id,i)=>$(id).onclick=()=>{shield=!!i;if(!shield&&viewer===1)viewer=0;render()});
